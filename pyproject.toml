@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "slither-rl"
+version = "0.0.0"
+description = "A Slither.io RL Project"
+readme = "README.md"
+requires-python = ">=3.13"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "License :: MIT License",
+]
+authors = [{ name = "Onno Verberne" }]
+license-files = ["LICENSE"]
+keywords = ["Reinforcement Learning", "Slither.io"]
+dependencies = [
+    "lepel @ git+https://github.com/overberne/lepel.git@5fedcc4b7ed8d20b7f68e1c4ba6292116aab4359",
+    "slither-gym @ git+https://github.com/overberne/slither-gym.git@d24c4de2c3218ff0a713a0814e3a7b88be27fd95",
+    "cloudpickle ==3.1.2",
+    "gitpython ==3.1.46",
+    "gymnasium ==1.2.3",
+    "numpy ==2.4.0",
+    "playwright ==1.57.0",
+    "torch ==2.9.1",
+    "tqdm ==4.67.1",
+]
+
+[project.optional-dependencies]
+tensorboard = ["tensorboard ==2.20.0"]
+wandb = ["wandb ==0.23.1"]
+all = ["tensorboard ==2.20.0", "wandb ==0.23.1"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pyright]
+typeCheckingMode = "strict"
+reportMissingTypeStubs = false
+
+[tool.black]
+line-length = 100
+skip-string-normalization = true
